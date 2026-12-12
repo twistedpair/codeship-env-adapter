@@ -25,6 +25,8 @@ async function run(): Promise<void> {
 
   const event = context.payload;
   const eventName = context.eventName;
+  // GITHUB_SHA for every event; pull_request overrides it with the PR head commit
+  setVariable(EnvironmentVariables.CI_COMMIT_ID, context.sha);
   if (eventName === 'push') {
     const pushPayload = event as PushEvent;
     populatePushEventCommitDetails(pushPayload, context);
@@ -56,7 +58,6 @@ function populatePushEventCommitDetails(
 ) {
   const headCommit = pushEvent.head_commit;
   const author = headCommit?.author;
-  setVariable(EnvironmentVariables.CI_COMMIT_ID, context?.sha);
   setVariable(EnvironmentVariables.CI_COMMIT_MESSAGE, headCommit?.message);
   setVariable(EnvironmentVariables.CI_COMMITTER_USERNAME, author?.username);
   setVariable(EnvironmentVariables.CI_COMMITTER_EMAIL, author?.email ?? '');

@@ -36,7 +36,7 @@ steps:
 - `CI_COMMITTER_EMAIL`
 - `CI_COMMITTER_USERNAME`
 - `CI_COMMIT_DESCRIPTION` - **unimplemented** (blank)
-- `CI_COMMIT_ID`- e.g. `5fd8d0bfbbfa4efcdc663440da1b2e37a86a306a`
+- `CI_COMMIT_ID`- e.g. `5fd8d0bfbbfa4efcdc663440da1b2e37a86a306a`. The pull request head commit for `pull_request` events, otherwise the commit that triggered the run (`GITHUB_SHA`), so it is also set for `merge_group`, `workflow_dispatch`, `schedule` and other events
 - `CI_COMMIT_MESSAGE`
 - `CI_NAME` - will be `github`
 - `CI_PROJECT_ID` - only set if provided as `project-id` in Action `with` config
