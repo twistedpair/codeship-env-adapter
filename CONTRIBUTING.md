@@ -16,7 +16,7 @@ git pull
 git merge main
 
 # Compile release
-npm run release
+pnpm run release
 
 # Commit the built release files
 git commit -m "<version, e.g. v1.4> release"

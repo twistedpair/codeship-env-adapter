@@ -1,9 +1,10 @@
 import * as core from '@actions/core';
 import * as github from '@actions/github';
-import {EnvironmentVariables} from './environmentVariables';
+import {EnvironmentVariables} from './environmentVariables.js';
 import { v4 as uuidV4 } from 'uuid';
-import {PushEvent, PullRequestEvent} from '@octokit/webhooks-types';
-import {Context} from '@actions/github/lib/context';
+import type {PushEvent, PullRequestEvent} from '@octokit/webhooks-types';
+
+type Context = typeof github.context;
 
 async function run(): Promise<void> {
   const projectId: string | undefined = core.getInput('project-id', {
@@ -25,6 +26,8 @@ async function run(): Promise<void> {
 
   const event = context.payload;
   const eventName = context.eventName;
+  // GITHUB_SHA for every event; pull_request overrides it with the PR head commit
+  setVariable(EnvironmentVariables.CI_COMMIT_ID, context.sha);
   if (eventName === 'push') {
     const pushPayload = event as PushEvent;
     populatePushEventCommitDetails(pushPayload, context);
@@ -56,7 +59,6 @@ function populatePushEventCommitDetails(
 ) {
   const headCommit = pushEvent.head_commit;
   const author = headCommit?.author;
-  setVariable(EnvironmentVariables.CI_COMMIT_ID, context?.sha);
   setVariable(EnvironmentVariables.CI_COMMIT_MESSAGE, headCommit?.message);
   setVariable(EnvironmentVariables.CI_COMMITTER_USERNAME, author?.username);
   setVariable(EnvironmentVariables.CI_COMMITTER_EMAIL, author?.email ?? '');
