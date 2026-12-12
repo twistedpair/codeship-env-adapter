@@ -1,9 +1,10 @@
 import * as core from '@actions/core';
 import * as github from '@actions/github';
-import {EnvironmentVariables} from './environmentVariables';
+import {EnvironmentVariables} from './environmentVariables.js';
 import { v4 as uuidV4 } from 'uuid';
-import {PushEvent, PullRequestEvent} from '@octokit/webhooks-types';
-import {Context} from '@actions/github/lib/context';
+import type {PushEvent, PullRequestEvent} from '@octokit/webhooks-types';
+
+type Context = typeof github.context;
 
 async function run(): Promise<void> {
   const projectId: string | undefined = core.getInput('project-id', {
